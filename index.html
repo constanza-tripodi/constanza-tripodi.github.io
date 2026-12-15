@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Editorial — Constanza Tripodi</title>
+  <meta name="description" content="Portafolio actoral de Constanza Tripodi — Estudio Editorial y Dossier Actoral." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="Constanza Tripodi — Actriz &amp; Docente" />
+  <meta property="og:description" content="Reel actoral, archivo fotográfico, ficha técnica y trayectoria · CABA, Argentina." />
+  <meta property="og:image" content="assets/og-preview.jpg" data-og-image />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/og-preview.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="shared/studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Studio Header -->
+    <header class="studio-topbar">
+      <div class="topbar-left">
+        <span class="studio-logo">Estudio Editorial · Coni Tripodi</span>
+        <span class="socket-pill" id="socket-status">
+          <span class="socket-dot"></span>
+          <span id="socket-status-text">Conectando...</span>
+        </span>
+      </div>
+
+      <div class="topbar-center" role="group" aria-label="Tamaño de vista previa">
+        <button type="button" class="vp-btn is-active" data-vp="desktop">Escritorio</button>
+        <button type="button" class="vp-btn" data-vp="tablet">Tablet</button>
+        <button type="button" class="vp-btn" data-vp="mobile">Móvil</button>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-st" id="btn-reset">Restablecer</button>
+        <a href="/output.html" target="_blank" rel="noopener" class="btn-st btn-st-primary">
+          <span>Abrir output.html</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="studio-workspace">
+      <!-- Left Control Deck -->
+      <aside class="studio-sidebar">
+        <nav class="sidebar-tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="estetica">Estética</button>
+          <button type="button" class="tab-btn" data-tab="diseno">Diseño</button>
+          <button type="button" class="tab-btn" data-tab="archivo">Archivo</button>
+          <button type="button" class="tab-btn" data-tab="textos">Textos</button>
+        </nav>
+
+        <div class="sidebar-scroll">
+          <!-- TAB 1: ESTETICA -->
+          <div class="tab-panel is-active" id="tab-estetica">
+            <div class="control-group">
+              <div class="group-title">Direcciones de Arte (Presets)</div>
+              <div class="preset-grid">
+                <button type="button" class="preset-card is-active" data-preset="editorial-papel">
+                  <div class="preset-swatches">
+                    <span style="background:#F3EEE6"></span>
+                    <span style="background:#171514"></span>
+                    <span style="background:#632B47"></span>
+                  </div>
+                  <span class="preset-name">Papel Editorial</span>
+                </button>
+                <button type="button" class="preset-card" data-preset="tinta-nocturna">
+                  <div class="preset-swatches">
+                    <span style="background:#141211"></span>
+                    <span style="background:#EFE8DC"></span>
+                    <span style="background:#C96A52"></span>
+                  </div>
+                  <span class="preset-name">Tinta Nocturna</span>
+                </button>
+                <button type="button" class="preset-card" data-preset="ciruela-teatro">
+                  <div class="preset-swatches">
+                    <span style="background:#EFEAEF"></span>
+                    <span style="background:#1C151B"></span>
+                    <span style="background:#5B2349"></span>
+                  </div>
+                  <span class="preset-name">Ciruela Teatro</span>
+                </button>
+                <button type="button" class="preset-card" data-preset="suizo-minimal">
+                  <div class="preset-swatches">
+                    <span style="background:#F8F8F6"></span>
+                    <span style="background:#0E0E0D"></span>
+                    <span style="background:#A62626"></span>
+                  </div>
+                  <span class="preset-name">Suizo Minimal</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Paleta Cromática</div>
+              <div class="colors-grid">
+                <label class="color-chip">
+                  <span>Fondo</span>
+                  <input type="color" data-path="theme.bgColor" />
+                </label>
+                <label class="color-chip">
+                  <span>Superficie</span>
+                  <input type="color" data-path="theme.surfaceColor" />
+                </label>
+                <label class="color-chip">
+                  <span>Tinta</span>
+                  <input type="color" data-path="theme.textColor" />
+                </label>
+                <label class="color-chip">
+                  <span>Secundaria</span>
+                  <input type="color" data-path="theme.mutedColor" />
+                </label>
+                <label class="color-chip" style="grid-column: span 2;">
+                  <span>Color Acento Editorial</span>
+                  <input type="color" data-path="theme.accentColor" />
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Textura &amp; Líneas</div>
+              <div class="field-row">
+                <div class="field-label">
+                  <span>Opacidad Filetes (Hairlines)</span>
+                  <span class="field-val" id="val-borderAlpha">0.18</span>
+                </div>
+                <input type="range" min="0.05" max="0.45" step="0.01" data-path="theme.borderAlpha" data-val-target="val-borderAlpha" />
+              </div>
+
+              <div class="field-row">
+                <div class="field-label">
+                  <span>Grano de Papel / Film</span>
+                  <span class="field-val" id="val-grainOpacity">0.045</span>
+                </div>
+                <input type="range" min="0" max="0.12" step="0.005" data-path="theme.grainOpacity" data-val-target="val-grainOpacity" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: DISENO -->
+          <div class="tab-panel" id="tab-diseno">
+            <div class="control-group">
+              <div class="group-title">Tipografía Editorial</div>
+              <div class="field-row">
+                <label class="field-label">Fuente Display (Títulos)</label>
+                <select data-path="typography.displayFont">
+                  <option value="Cormorant Garamond">Cormorant Garamond (Clásico Editorial)</option>
+                  <option value="Instrument Serif">Instrument Serif (Revista Contemporánea)</option>
+                  <option value="Fraunces">Fraunces (Orgánico Expresivo)</option>
+                  <option value="Playfair Display">Playfair Display (Monografía Teatral)</option>
+                  <option value="Syne">Syne (Vanguardia Gráfica)</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label">Fuente Cuerpo</label>
+                <select data-path="typography.bodyFont">
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                  <option value="DM Sans">DM Sans</option>
+                  <option value="Space Grotesk">Space Grotesk</option>
+                  <option value="Inter">Inter</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <div class="field-label">
+                  <span>Escala Título Hero</span>
+                  <span class="field-val" id="val-heroScale">1</span>
+                </div>
+                <input type="range" min="0.75" max="1.3" step="0.02" data-path="typography.heroScale" data-val-target="val-heroScale" />
+              </div>
+
+              <div class="field-row">
+                <div class="field-label">
+                  <span>Tracking Display</span>
+                  <span class="field-val" id="val-letterSpacing">-0.03em</span>
+                </div>
+                <input type="range" min="-0.06" max="0.04" step="0.005" data-path="typography.letterSpacing" data-val-target="val-letterSpacing" data-unit="em" />
+              </div>
+
+              <label class="field-row-inline">
+                <span class="field-label">Apellido en itálica</span>
+                <input type="checkbox" data-path="typography.italicDisplay" />
+              </label>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Composición &amp; Grilla</div>
+              <div class="field-row">
+                <label class="field-label">Diseño Portada (Hero)</label>
+                <select data-path="layout.heroStyle">
+                  <option value="asymmetric-editorial">Editorial Asimétrico</option>
+                  <option value="split-dossier">Dossier Dividido (50/50)</option>
+                  <option value="full-bleed-poster">Póster Panorámico</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label">Diseño Galería</label>
+                <select data-path="layout.galleryStyle">
+                  <option value="editorial-masonry">Editorial Masonry</option>
+                  <option value="asymmetric-spread">Doble Página Asimétrica</option>
+                  <option value="contact-sheet">Hoja de Contactos</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label">Proporción Láminas</label>
+                <select data-path="layout.imageAspect">
+                  <option value="editorial">Editorial Libre</option>
+                  <option value="3/4">Retrato 3:4</option>
+                  <option value="4/5">Vertical 4:5</option>
+                  <option value="1/1">Cuadrado 1:1</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label">Tratamiento Fotográfico</label>
+                <select data-path="layout.imageFilter">
+                  <option value="natural">Color Natural</option>
+                  <option value="film-warm">Película Analógica Cálida</option>
+                  <option value="monochrome">Blanco y Negro</option>
+                  <option value="high-contrast">Alto Contraste</option>
+                </select>
+              </div>
+
+              <div class="field-row">
+                <div class="field-label">
+                  <span>Redondeo de Marcos</span>
+                  <span class="field-val" id="val-imageRadius">0px</span>
+                </div>
+                <input type="range" min="0" max="24" step="2" data-path="layout.imageRadius" data-val-target="val-imageRadius" data-unit="px" />
+              </div>
+
+              <div class="field-row">
+                <div class="field-label">
+                  <span>Ritmo Vertical (Espaciado)</span>
+                  <span class="field-val" id="val-sectionGap">108px</span>
+                </div>
+                <input type="range" min="56" max="156" step="4" data-path="layout.sectionGap" data-val-target="val-sectionGap" data-unit="px" />
+              </div>
+
+              <div class="field-row">
+                <div class="field-label">
+                  <span>Ancho Máximo</span>
+                  <span class="field-val" id="val-maxWidth">1360px</span>
+                </div>
+                <input type="range" min="1080" max="1540" step="20" data-path="layout.maxWidth" data-val-target="val-maxWidth" data-unit="px" />
+              </div>
+
+              <label class="field-row-inline">
+                <span class="field-label">Numeración de secciones (02, 03...)</span>
+                <input type="checkbox" data-path="layout.showSectionNumbers" />
+              </label>
+
+              <label class="field-row-inline">
+                <span class="field-label">Sello Editorial y Etiqueta de Rol</span>
+                <input type="checkbox" data-path="layout.showEditorialStamp" />
+              </label>
+            </div>
+          </div>
+
+          <!-- TAB 3: ARCHIVO -->
+          <div class="tab-panel" id="tab-archivo">
+            <div class="control-group">
+              <div class="group-title">Foto de Portada (Hero)</div>
+              <div class="photo-picker-grid" id="picker-hero-photo"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Foto de Ficha Técnica</div>
+              <div class="photo-picker-grid" id="picker-portrait-photo"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Visibilidad de Secciones</div>
+              <label class="field-row-inline">
+                <span class="field-label">02 · Reel Actoral</span>
+                <input type="checkbox" data-path="content.sectionsVisible.reel" />
+              </label>
+              <label class="field-row-inline">
+                <span class="field-label">03 · Ficha y Medidas</span>
+                <input type="checkbox" data-path="content.sectionsVisible.measurements" />
+              </label>
+              <label class="field-row-inline">
+                <span class="field-label">04 · Archivo Fotográfico</span>
+                <input type="checkbox" data-path="content.sectionsVisible.gallery" />
+              </label>
+              <label class="field-row-inline">
+                <span class="field-label">05 · Formación y Trayectoria</span>
+                <input type="checkbox" data-path="content.sectionsVisible.bio" />
+              </label>
+              <label class="field-row-inline">
+                <span class="field-label">06 · Contacto</span>
+                <input type="checkbox" data-path="content.sectionsVisible.contact" />
+              </label>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Filtro Inicial de Galería</div>
+              <select data-path="media.galleryFilter">
+                <option value="all">Todas las láminas</option>
+                <option value="editorial">Editorial</option>
+                <option value="retrato">Retrato / Casting</option>
+                <option value="escena">Escena / Teatro</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Curaduría de Láminas (11)</div>
+              <div id="studio-photo-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: TEXTOS -->
+          <div class="tab-panel" id="tab-textos">
+            <div class="control-group">
+              <div class="group-title">Identidad &amp; Portada</div>
+              <div class="field-row">
+                <label class="field-label">Nombre</label>
+                <input type="text" data-path="content.name" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Apellido</label>
+                <input type="text" data-path="content.surname" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Rol / Subtítulo</label>
+                <input type="text" data-path="content.role" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Sello Editorial Superior</label>
+                <input type="text" data-path="content.editorialTag" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Ubicación</label>
+                <input type="text" data-path="content.location" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Presentación Editorial</label>
+                <textarea data-path="content.statement"></textarea>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Reel Actoral</div>
+              <div class="field-row">
+                <label class="field-label">URL de YouTube</label>
+                <input type="url" data-path="content.reelUrl" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Título del Reel</label>
+                <input type="text" data-path="content.reelTitle" />
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Medidas</div>
+              <div class="colors-grid">
+                <div class="field-row">
+                  <label class="field-label">Altura</label>
+                  <input type="text" data-path="content.measurements.altura" />
+                </div>
+                <div class="field-row">
+                  <label class="field-label">Busto</label>
+                  <input type="text" data-path="content.measurements.busto" />
+                </div>
+                <div class="field-row">
+                  <label class="field-label">Cintura</label>
+                  <input type="text" data-path="content.measurements.cintura" />
+                </div>
+                <div class="field-row">
+                  <label class="field-label">Cadera</label>
+                  <input type="text" data-path="content.measurements.cadera" />
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-title">Datos de Contacto</div>
+              <div class="field-row">
+                <label class="field-label">Teléfono / WhatsApp</label>
+                <input type="text" data-path="content.contact.phone" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Correo Electrónico</label>
+                <input type="email" data-path="content.contact.email" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">URL Instagram</label>
+                <input type="url" data-path="content.contact.instagram" />
+              </div>
+              <div class="field-row">
+                <label class="field-label">Usuario Instagram</label>
+                <input type="text" data-path="content.contact.instagramHandle" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Live Embedded Output Preview -->
+      <main class="studio-stage">
+        <div class="preview-frame-wrap vp-desktop" id="preview-wrap">
+          <iframe src="/output.html" title="Vista previa en vivo de output.html"></iframe>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="shared/studio.js"></script>
+</body>
+</html>

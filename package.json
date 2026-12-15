@@ -1,0 +1,13 @@
+{
+  "name": "pagina-coni",
+  "version": "1.0.0",
+  "description": "Portafolio actoral editorial de Constanza Tripodi con sincronización visual en tiempo real vía Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
