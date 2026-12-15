@@ -195,7 +195,7 @@
 
     // 4. Texts & Content
     const fullName = `${content.name || 'Constanza'} ${content.surname || 'Tripodi'}`.trim();
-    document.title = `${fullName} — ${content.role || 'Actriz & Docente'}`;
+    document.title = `${fullName} Actriz — Página Oficial`;
 
     setText('out-monogram', fullName.toUpperCase());
     setText('out-editorial-tag', content.editorialTag || 'DOSSIER ACTORAL — ARCHIVO 2026');

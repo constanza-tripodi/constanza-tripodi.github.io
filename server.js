@@ -248,13 +248,13 @@ function sendHtmlWithMeta(req, res, fileName) {
     const pageUrl = `${origin}${req.originalUrl || '/'}`;
     const ogImageUrl = `${origin}/assets/og-preview.jpg`;
     const fullName = `${currentState.content?.name || 'Constanza'} ${currentState.content?.surname || 'Tripodi'}`.trim();
-    const role = currentState.content?.role || 'Actriz & Docente';
+    const ogTitle = `${fullName} Actriz — Página Oficial`;
 
     const rendered = html
       .replace(/content="assets\/og-preview\.jpg" data-og-url/g, `content="${escapeHtmlAttr(pageUrl)}"`)
       .replace(/content="assets\/og-preview\.jpg" data-og-image/g, `content="${escapeHtmlAttr(ogImageUrl)}"`)
-      .replace(/<meta property="og:title" content="[^"]*"/g, `<meta property="og:title" content="${escapeHtmlAttr(`${fullName} — ${role}`)}"`)
-      .replace(/<meta name="twitter:title" content="[^"]*"/g, `<meta name="twitter:title" content="${escapeHtmlAttr(`${fullName} — ${role}`)}"`);
+      .replace(/<meta property="og:title" content="[^"]*"/g, `<meta property="og:title" content="${escapeHtmlAttr(ogTitle)}"`)
+      .replace(/<meta name="twitter:title" content="[^"]*"/g, `<meta name="twitter:title" content="${escapeHtmlAttr(ogTitle)}"`);
 
     res.type('html').send(rendered);
   });
